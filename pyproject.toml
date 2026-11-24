@@ -8,6 +8,7 @@ version = "1.0.0"
 description = "Whitened Radon-CDT (WR-CDT) with the orbit distance over O(2), and the experiments of the paper 'From Affine Transformations to Orthogonal Orbits: Injective Radon-CDT Representation'"
 readme = "README.md"
 requires-python = ">=3.11"
+license = { text = "MIT" }
 authors = [
   { name = "Christos Sonis" },
   { name = "Jonas Bresch" },
