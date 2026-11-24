@@ -281,7 +281,8 @@ LaTeX: `results/linmnist/*.tex`.
 
 ### 2.2 Chinese characters
 
-- **Data.** 1000 handwritten characters of the CASIA offline database (see 4.3), inverted (white strokes on
+- **Data.** The 1000 handwritten characters of the CASIA selection of Beckmann, Beinert and Bresch (see 4.3),
+  inverted (white strokes on
   black) and embedded into 128 × 128: the templates. Queries: random affine copies of the templates, scaling of
   x and y by (0.5, 1), rotation by (−180°, 180°), shearing of x and y by (−25°, 25°), shift by (−20, 20) px;
   5 copies per character (5000 queries) and, independently, 50 copies per character (50 000 queries), both
@@ -289,10 +290,12 @@ LaTeX: `results/linmnist/*.tex`.
 - **Protocol.** Each query is assigned the template at the smallest distance (1000 classes). Accuracy ±
   binomial standard error √(p(1 − p)/queries).
 
-![Chinese characters](figures/fig_chinese.png)
+![Chinese characters](figures/fig_chinese_overlay_nolabels.png)
 
-*Nearest-template accuracy against N, 50 000 queries, ± binomial standard error; line styles as in the
-LinMNIST figure ([PDF](figures/fig_chinese.pdf)).*
+*Nearest-template accuracy (%) against the number N of directions: 50 000 queries (solid, ± binomial standard
+error) and 5000 queries (dashed, transparent); the figure of the paper, without axis labels
+([PDF](figures/fig_chinese_overlay_nolabels.pdf)). The 50 000-query curves alone, with axis labels:
+[fig_chinese](figures/fig_chinese.pdf).*
 
 **Chinese characters, N = 256: nearest-template accuracy (%) ± binomial standard error**
 
@@ -386,19 +389,20 @@ conda activate wrcdt
 ```
 
 `environment.yml` pins the exact versions that produced the results (Python 3.11.16, NumPy 2.4.6, SciPy 1.17.1,
-Matplotlib 3.11.2, OpenBLAS 0.3.34, pycairo 1.29.1). The figures are typeset with LaTeX (`latex`, `dvipng`, the
+Matplotlib 3.11.2, OpenBLAS 0.3.34, pycairo 1.29.1, h5py 3.16.0). The figures are typeset with LaTeX (`latex`, `dvipng`, the
 `newtx` fonts, e.g. from TeX Live); without them the figure script falls back to matplotlib's own text
 rendering. Without conda: `pip install -e .` in an environment with Python ≥ 3.11.
 
 ### 3.2 Data
 
 ```sh
-python -m wrcdt.data download-mnist                                  # MNIST training images and labels (11 MB)
-python -m wrcdt.data install-casia /path/to/chinese_character.npz    # the CASIA selection, see 4.3
-python -m wrcdt.data check                                           # SHA-256 checksums of all data files
+python -m wrcdt.data download        # MNIST training images and labels (11 MB) and the CASIA selection (5 MB)
+python -m wrcdt.data check           # SHA-256 checksums of all data files
 ```
 
-The data live in `data/` (or in `$WRCDT_DATA`) and are not part of the repository (licences: 4.3).
+`download-mnist` and `download-casia` get one of the two; `install-casia FILE` installs a local copy of the
+CASIA selection (`.jld2` or the converted `.npz`) after checking its checksum. The data live in `data/` (or in
+`$WRCDT_DATA`) and are not part of the repository (sources and terms: 4.3).
 
 ### 3.3 Tests
 
@@ -485,7 +489,7 @@ results/
   chinese/                    accuracy_5000.csv, accuracy_50000.csv, table_*
   recovery/                   templates.csv, per_pair.csv, summary.csv, table_recovery.*
 figures/                    fig_linmnist, fig_linmnist_merged_9, fig_linmnist_merged_8, fig_chinese,
-                            fig_recovery_wide (.pdf, .png)
+                            fig_chinese_overlay_nolabels, fig_recovery_wide (.pdf, .png)
 data/                       the data (not in git; see data/README.md)
 cache/                      intermediate files and logs (not in git)
 ```
@@ -506,18 +510,17 @@ cache/                      intermediate files and logs (not in git)
   states no licence, and copies on the web carry different ones (CC BY-SA 3.0, MIT, CC0); the files are
   therefore not redistributed here. `python -m wrcdt.data download-mnist` downloads the two training files from
   public mirrors and checks their SHA-256 checksums.
-- **CASIA characters.** The 1000 characters are the selection used by Beckmann, Beinert and Bresch
-  (arXiv:2506.08761), taken from the CASIA Offline Chinese Handwriting Database (C.-L. Liu, F. Yin, D.-H. Wang,
-  Q.-F. Wang, *CASIA online and offline Chinese handwriting databases*, ICDAR 2011). The Institute of
-  Automation of the Chinese Academy of Sciences keeps the copyright; the databases are released free of charge
-  for academic research under an agreement that restricts use to the applicant's group and to research
-  ([conditions of use](https://nlpr.ia.ac.cn/databases/handwriting/Application_form.html)). The images are
-  therefore not part of this repository. The selection (`chinese_character.npz`, 1000 arrays `c0001` …
-  `c1000` of uint8 grey values, dark strokes on white, SHA-256 `3a9080e0…7295465`) can be requested from the
-  authors of the NR-CDT papers (Beckmann, Beinert, Bresch); the database itself is available under the CASIA
-  conditions from [nlpr.ia.ac.cn/databases/handwriting](https://nlpr.ia.ac.cn/databases/handwriting/Home.html).
-  `python -m wrcdt.data install-casia FILE` checks the checksum. Publications using the data should cite the
-  CASIA paper above.
+- **CASIA characters.** The 1000 characters are the selection of Beckmann, Beinert and Bresch
+  (arXiv:2506.08761), distributed with their code at
+  [github.com/DrBeckmann/NR-CDT](https://github.com/DrBeckmann/NR-CDT)
+  (`data/CASIA_selection/chinese_character.jld2`, SHA-256 `0af6a050…3a02ed7`); `python -m wrcdt.data
+  download-casia` downloads it from there and checks the checksum. The characters come from the CASIA Offline
+  Chinese Handwriting Database (C.-L. Liu, F. Yin, D.-H. Wang, Q.-F. Wang, *CASIA online and offline Chinese
+  handwriting databases*, ICDAR 2011). The Institute of Automation of the Chinese Academy of Sciences keeps the
+  copyright and releases the databases for academic research under an agreement that restricts use to the
+  applicant's group and to research
+  ([conditions of use](https://nlpr.ia.ac.cn/databases/handwriting/Application_form.html)); the images are
+  therefore not part of this repository. Publications using the data should cite the CASIA paper above.
 
 ### 4.4 Licence
 
