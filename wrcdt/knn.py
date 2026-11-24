@@ -20,8 +20,9 @@ def random_class_splits(labels, samp: int, parts: int, rng):
 
 
 def nearest(D) -> np.ndarray:
-    """Index of the nearest column of every row of ``D`` (ties: the first one, as a stable sort)."""
-    return np.argsort(D, axis=1, kind="stable")[:, 0]
+    """Index of the nearest column of every row of ``D`` (ties: the first one, i.e. the first entry of a stable
+    sort)."""
+    return np.argmin(D, axis=1)
 
 
 def mean_std(values):

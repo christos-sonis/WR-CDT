@@ -74,7 +74,13 @@ def estimate(images, jobs):
             distance_matrix(descriptor(Q, m, n), None, m[2])
     t_eucl = (time.perf_counter() - t0) * (M / 500) ** 2
     t_prof = t_img * max(0, M - done * CHUNK)
-    t_knn = 5 * 8 * 3 * SPLITS * 0.12          # 1-NN of 20 splits: about 0.1 s each (measured once)
+    D = np.random.default_rng(0).random((M, M))
+    labels = np.repeat(np.arange(10), M // 10)
+    t0 = time.perf_counter()
+    for s in TRAIN:
+        train, test = next(random_class_splits(labels, s, 1, np.random.default_rng(0)))
+        nearest(D[np.ix_(test, train)])
+    t_knn = (time.perf_counter() - t0) * len(METHODS) * len(ANGLES) * SPLITS
     total = t_prof + t_orbit + t_eucl + t_knn
     log(f"estimate: profiles {t_img:.3f} s per image with {jobs} processes, {M - done * CHUNK} images to go "
         f"-> {hms(t_prof)}; distance matrices (5000 x 5000, 8 N) orbit {hms(t_orbit)}, Euclidean {hms(t_eucl)}; "
