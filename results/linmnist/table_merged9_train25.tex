@@ -1,0 +1,17 @@
+% needs \usepackage{graphicx}
+\begin{table}
+\centering
+\caption{LinMNIST, 6 and 9 merged (9 classes), 25 training images per original digit: 1-NN accuracy (\%) $\pm$ standard deviation over 20 random splits, against the number N of directions; training and test labels relabelled before 1-NN}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{|l|r|r|r|r|r|r|r|r|}
+\hline
+method & N = 2 & N = 4 & N = 8 & N = 16 & N = 32 & N = 64 & N = 128 & N = 256 \\
+\hline
+R-CDT & 17.54 $\pm$ 0.56 & 16.65 $\pm$ 0.57 & 16.93 $\pm$ 0.61 & 16.88 $\pm$ 0.62 & 16.87 $\pm$ 0.63 & 16.88 $\pm$ 0.62 & 16.87 $\pm$ 0.61 & 16.87 $\pm$ 0.61 \\
+mNR-CDT & 30.27 $\pm$ 0.72 & 40.97 $\pm$ 0.96 & 51.82 $\pm$ 1.05 & 60.20 $\pm$ 1.77 & 63.40 $\pm$ 1.45 & 63.85 $\pm$ 1.52 & 64.00 $\pm$ 1.47 & 64.03 $\pm$ 1.47 \\
+tvNR-CDT & 21.11 $\pm$ 0.98 & 30.86 $\pm$ 1.31 & 43.55 $\pm$ 1.26 & 51.79 $\pm$ 0.92 & 54.28 $\pm$ 0.99 & 54.37 $\pm$ 0.84 & 54.32 $\pm$ 0.87 & 54.17 $\pm$ 0.83 \\
+aNR-CDT & 27.04 $\pm$ 0.75 & 34.53 $\pm$ 0.82 & 42.44 $\pm$ 0.66 & 46.01 $\pm$ 1.10 & 46.46 $\pm$ 0.99 & 46.46 $\pm$ 0.98 & 46.45 $\pm$ 0.98 & 46.44 $\pm$ 0.98 \\
+\textbf{\boldmath WR-CDT} & \textbf{\boldmath 30.78 $\pm$ 1.07} & \textbf{\boldmath 47.95 $\pm$ 0.70} & \textbf{\boldmath 72.41 $\pm$ 1.25} & \textbf{\boldmath 77.92 $\pm$ 1.06} & \textbf{\boldmath 79.82 $\pm$ 0.86} & \textbf{\boldmath 80.21 $\pm$ 0.86} & \textbf{\boldmath 80.21 $\pm$ 0.85} & \textbf{\boldmath 80.22 $\pm$ 0.87} \\
+\hline
+\end{tabular}}
+\end{table}

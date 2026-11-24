@@ -1,0 +1,17 @@
+% needs \usepackage{graphicx}
+\begin{table}
+\centering
+\caption{Chinese characters  1000 templates  50 000 queries: nearest-template accuracy (\%) $\pm$ binomial standard error  against the number N of directions}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{|l|r|r|r|r|r|r|r|r|}
+\hline
+method & N = 2 & N = 4 & N = 8 & N = 16 & N = 32 & N = 64 & N = 128 & N = 256 \\
+\hline
+R-CDT & 0.29 $\pm$ 0.02 & 0.23 $\pm$ 0.02 & 0.23 $\pm$ 0.02 & 0.22 $\pm$ 0.02 & 0.22 $\pm$ 0.02 & 0.22 $\pm$ 0.02 & 0.22 $\pm$ 0.02 & 0.22 $\pm$ 0.02 \\
+mNR-CDT & 8.61 $\pm$ 0.13 & 13.85 $\pm$ 0.15 & 34.51 $\pm$ 0.21 & 82.55 $\pm$ 0.17 & 98.47 $\pm$ 0.05 & 99.78 $\pm$ 0.02 & 99.84 $\pm$ 0.02 & 99.84 $\pm$ 0.02 \\
+tvNR-CDT & 6.10 $\pm$ 0.11 & 8.54 $\pm$ 0.12 & 13.44 $\pm$ 0.15 & 46.84 $\pm$ 0.22 & 83.89 $\pm$ 0.16 & 92.38 $\pm$ 0.12 & 93.57 $\pm$ 0.11 & 93.61 $\pm$ 0.11 \\
+aNR-CDT & 6.39 $\pm$ 0.11 & 6.30 $\pm$ 0.11 & 17.27 $\pm$ 0.17 & 56.05 $\pm$ 0.22 & 61.07 $\pm$ 0.22 & 61.06 $\pm$ 0.22 & 61.08 $\pm$ 0.22 & 61.08 $\pm$ 0.22 \\
+\textbf{\boldmath WR-CDT} & \textbf{\boldmath 9.14 $\pm$ 0.13} & \textbf{\boldmath 23.17 $\pm$ 0.19} & \textbf{\boldmath 57.81 $\pm$ 0.22} & \textbf{\boldmath 97.99 $\pm$ 0.06} & \textbf{\boldmath 99.89 $\pm$ 0.01} & \textbf{\boldmath 99.90 $\pm$ 0.01} & \textbf{\boldmath 99.90 $\pm$ 0.01} & \textbf{\boldmath 99.90 $\pm$ 0.01} \\
+\hline
+\end{tabular}}
+\end{table}

@@ -1,0 +1,17 @@
+% needs \usepackage{graphicx}
+\begin{table}
+\centering
+\caption{Chinese characters, N = 256: nearest-template accuracy (\%) $\pm$ binomial standard error}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{|l|r|r|}
+\hline
+method & 5 000 queries & 50 000 queries \\
+\hline
+R-CDT & 0.32 $\pm$ 0.08 & 0.22 $\pm$ 0.02 \\
+mNR-CDT & 99.82 $\pm$ 0.06 & 99.84 $\pm$ 0.02 \\
+tvNR-CDT & 93.80 $\pm$ 0.34 & 93.61 $\pm$ 0.11 \\
+aNR-CDT & 61.68 $\pm$ 0.69 & 61.08 $\pm$ 0.22 \\
+\textbf{\boldmath WR-CDT} & \textbf{\boldmath 99.88 $\pm$ 0.05} & \textbf{\boldmath 99.90 $\pm$ 0.01} \\
+\hline
+\end{tabular}}
+\end{table}

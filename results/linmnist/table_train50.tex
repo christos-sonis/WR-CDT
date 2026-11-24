@@ -1,0 +1,17 @@
+% needs \usepackage{graphicx}
+\begin{table}
+\centering
+\caption{LinMNIST, 50 training images per class: 1-NN accuracy (\%) $\pm$ standard deviation over 20 random splits, against the number N of directions}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{|l|r|r|r|r|r|r|r|r|}
+\hline
+method & N = 2 & N = 4 & N = 8 & N = 16 & N = 32 & N = 64 & N = 128 & N = 256 \\
+\hline
+R-CDT & 16.94 $\pm$ 0.61 & 15.36 $\pm$ 0.52 & 16.16 $\pm$ 0.51 & 16.14 $\pm$ 0.58 & 16.13 $\pm$ 0.57 & 16.14 $\pm$ 0.57 & 16.14 $\pm$ 0.57 & 16.14 $\pm$ 0.57 \\
+mNR-CDT & 29.32 $\pm$ 0.80 & 40.59 $\pm$ 1.04 & 50.98 $\pm$ 0.75 & 59.39 $\pm$ 0.74 & 63.21 $\pm$ 0.83 & 63.76 $\pm$ 0.91 & 63.81 $\pm$ 0.90 & 63.82 $\pm$ 0.88 \\
+tvNR-CDT & 19.89 $\pm$ 0.91 & 30.10 $\pm$ 0.75 & 40.82 $\pm$ 0.83 & 48.40 $\pm$ 1.08 & 51.29 $\pm$ 0.86 & 51.57 $\pm$ 0.67 & 51.57 $\pm$ 0.70 & 51.48 $\pm$ 0.69 \\
+aNR-CDT & 26.10 $\pm$ 0.67 & 33.02 $\pm$ 0.73 & 40.72 $\pm$ 0.71 & 44.82 $\pm$ 0.63 & 45.16 $\pm$ 0.62 & 45.21 $\pm$ 0.62 & 45.20 $\pm$ 0.60 & 45.20 $\pm$ 0.62 \\
+\textbf{\boldmath WR-CDT} & \textbf{\boldmath 30.49 $\pm$ 0.56} & \textbf{\boldmath 48.17 $\pm$ 0.97} & \textbf{\boldmath 73.28 $\pm$ 0.87} & \textbf{\boldmath 78.01 $\pm$ 0.63} & \textbf{\boldmath 80.04 $\pm$ 0.63} & \textbf{\boldmath 80.66 $\pm$ 0.52} & \textbf{\boldmath 80.70 $\pm$ 0.48} & \textbf{\boldmath 80.69 $\pm$ 0.49} \\
+\hline
+\end{tabular}}
+\end{table}
