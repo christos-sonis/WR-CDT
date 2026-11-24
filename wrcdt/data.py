@@ -5,10 +5,11 @@
   (``nrcdt.test_images.generate_ml_classes``), each transformed by one random affine map: scaling of x and y in
   (0.75, 1), rotation in (-180, 180) degrees, circular shift in (-20, 20) px (``RandomAffineTransformation``),
   with ``nrcdt.seed(42)``.
-* **Chinese characters** (arXiv:2506.08761, Table 5): the 1000 handwritten characters selected by Beckmann,
-  Beinert and Bresch from the CASIA offline database and distributed with their code
-  (https://github.com/DrBeckmann/NR-CDT, data/CASIA_selection/chinese_character.jld2), inverted (white strokes
-  on black) and embedded into 128 x 128 (the templates); queries are random affine copies: scaling of x and y in
+* **Chinese characters** (arXiv:2506.08761, Table 5): the first 1000 classes of P. Bliem's handwritten Chinese
+  character (Hanzi) data set (Kaggle, 2020; the CASIA Offline database as PNG), one image per class, as selected
+  by Beckmann, Beinert and Bresch and distributed with their code (https://github.com/DrBeckmann/NR-CDT,
+  data/CASIA_selection/chinese_character.jld2), inverted (white strokes on black) and embedded into 128 x 128
+  (the templates); queries are random affine copies: scaling of x and y in
   (0.5, 1), rotation in (-180, 180), shearing of x and y in (-25, 25) degrees, shift in (-20, 20) px, generated
   template by template with ``nrcdt.seed(42)``.
 

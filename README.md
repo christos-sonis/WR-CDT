@@ -281,7 +281,8 @@ LaTeX: `results/linmnist/*.tex`.
 
 ### 2.2 Chinese characters
 
-- **Data.** The 1000 handwritten characters of the CASIA selection of Beckmann, Beinert and Bresch (see 4.3),
+- **Data.** The first 1000 classes of the handwritten Chinese character data set of P. Bliem (Kaggle, from the
+  CASIA Offline database), one image per class, as selected by Beckmann, Beinert and Bresch (see 4.3),
   inverted (white strokes on
   black) and embedded into 128 × 128: the templates. Queries: random affine copies of the templates, scaling of
   x and y by (0.5, 1), rotation by (−180°, 180°), shearing of x and y by (−25°, 25°), shift by (−20, 20) px;
@@ -510,17 +511,20 @@ cache/                      intermediate files and logs (not in git)
   states no licence, and copies on the web carry different ones (CC BY-SA 3.0, MIT, CC0); the files are
   therefore not redistributed here. `python -m wrcdt.data download-mnist` downloads the two training files from
   public mirrors and checks their SHA-256 checksums.
-- **CASIA characters.** The 1000 characters are the selection of Beckmann, Beinert and Bresch
-  (arXiv:2506.08761), distributed with their code at
-  [github.com/DrBeckmann/NR-CDT](https://github.com/DrBeckmann/NR-CDT)
+- **Chinese characters.** Source: P. Bliem, *Handwritten Chinese Character (Hanzi) Datasets*, Kaggle, 2020,
+  [kaggle.com/datasets/pascalbliem/handwritten-chinese-character-hanzi-datasets](https://www.kaggle.com/datasets/pascalbliem/handwritten-chinese-character-hanzi-datasets)
+  (the reference of the paper). Beckmann, Beinert and Bresch took the first 1000 classes of this data set and the
+  first image of each class as template (arXiv:2506.08761, Section 5.2) and distribute this selection with their
+  code at [github.com/DrBeckmann/NR-CDT](https://github.com/DrBeckmann/NR-CDT)
   (`data/CASIA_selection/chinese_character.jld2`, SHA-256 `0af6a050…3a02ed7`); `python -m wrcdt.data
-  download-casia` downloads it from there and checks the checksum. The characters come from the CASIA Offline
-  Chinese Handwriting Database (C.-L. Liu, F. Yin, D.-H. Wang, Q.-F. Wang, *CASIA online and offline Chinese
-  handwriting databases*, ICDAR 2011). The Institute of Automation of the Chinese Academy of Sciences keeps the
-  copyright and releases the databases for academic research under an agreement that restricts use to the
-  applicant's group and to research
+  download-casia` downloads it from there and checks the checksum.
+  Bliem's images are the handwritten samples of the CASIA Offline Chinese Handwriting Database of the National
+  Laboratory of Pattern Recognition, Institute of Automation, Chinese Academy of Sciences (C.-L. Liu, F. Yin,
+  D.-H. Wang, Q.-F. Wang, *CASIA online and offline Chinese handwriting databases*, ICDAR 2011), converted to
+  PNG. CASIA keeps the copyright and releases the samples free of charge for academic research only, under an
+  agreement that restricts their use to the applicant's group
   ([conditions of use](https://nlpr.ia.ac.cn/databases/handwriting/Application_form.html)); the images are
-  therefore not part of this repository. Publications using the data should cite the CASIA paper above.
+  therefore not part of this repository, and publications using them should also acknowledge CASIA.
 
 ### 4.4 Licence
 
