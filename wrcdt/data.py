@@ -185,7 +185,9 @@ def main(argv=None) -> int:
         download_mnist()
     elif a.cmd == "install-casia":
         install_casia(a.file)
-    return 0 if check() else 1
+    else:
+        return 0 if check() else 1
+    return 0
 
 
 if __name__ == "__main__":
