@@ -1,13 +1,15 @@
 """Tables (CSV, Markdown, LaTeX) and the paper's figures (PDF, PNG), from the result files in results/ only.
 
 Tables, next to their data in results/:
-  linmnist/table_train{11,25,50}.*      1-NN accuracy (%) against N, mean ± std over 20 splits
+  linmnist/table_train{11,25,50}.*      1-NN accuracy (%) against N, mean ± std over 20 splits, 10 classes
+  linmnist/table_merged{9,8}_train{11,25,50}.*   the same with 6&9 merged (9 classes) / 6&9 and 2&5 merged (8)
   linmnist/table_merged.*               N = 256, 50 per class: 10 classes, 6&9 merged, 6&9 and 2&5 merged
   chinese/table_{5000,50000}_queries.*  nearest-template accuracy (%) against N ± binomial standard error
   chinese/table_N256.*                  N = 256, both query sets
   recovery/table_recovery.*             errors of the recovered maps per condition number
 Figures in figures/ (drawn at their printed size for a 122 mm text width, LNCS):
   fig_linmnist       122.00 x 40.00 mm  three panels (11, 25, 50 per class), legend below
+  fig_linmnist_merged_9, fig_linmnist_merged_8   the same with 9 and with 8 classes (122.00 x 40.00 mm)
   fig_chinese         46.36 x 34.00 mm  50 000 queries
   fig_recovery_wide  122.00 x 22.86 mm  template, query and recovered map for two pairs (needs the CASIA data)
 The text of the figures is typeset by LaTeX with newtxtext / newtxmath (the paper's fonts) when latex and
@@ -90,7 +92,25 @@ def linmnist_tables():
                     "splits, against the number N of directions")
     if (out / "merged.csv").exists():
         mg = read_csv(out / "merged.csv")
-        get = lambda name, st: next(x for x in mg if x["method"] == name and x["classes"] == st)  # noqa: E731
+        for st, short, what in ((SETTINGS[1], "merged9", "6 and 9 merged (9 classes)"),
+                                (SETTINGS[2], "merged8", "6 and 9 as well as 2 and 5 merged (8 classes)")):
+            for s in TRAIN:
+                rows = []
+                for name in TABLE_ORDER:
+                    row = {"method": name}
+                    for n in ANGLES:
+                        r = next(x for x in mg if x["method"] == name and x["classes"] == st and int(x["N"]) == n
+                                 and int(x["train_per_class"]) == s)
+                        row[f"N = {n}"] = pm(r["mean"], r["std"])
+                    rows.append(row)
+                write_table(out, f"table_{short}_train{s}", rows, ["method"] + [f"N = {n}" for n in ANGLES],
+                            f"LinMNIST, {what}, {s} training images per original digit: 1-NN accuracy (%) ± standard "
+                            "deviation over 20 random splits, against the number N of directions; training and test "
+                            "labels relabelled before 1-NN")
+        all10 = {(x["method"], int(x["N"]), int(x["train_per_class"])): x for x in acc}
+        get = lambda name, st: (all10[(name, 256, 50)] if st == SETTINGS[0] else next(  # noqa: E731
+            x for x in mg if x["method"] == name and x["classes"] == st and int(x["N"]) == 256
+            and int(x["train_per_class"]) == 50))
         rows = []
         for name in TABLE_ORDER:
             base = get(name, SETTINGS[0])
@@ -382,6 +402,20 @@ def fig_linmnist():
     log(f"figures/fig_linmnist.{{pdf,png}}: {rep}")
 
 
+def fig_linmnist_merged():
+    f = RESULTS / "linmnist" / "merged.csv"
+    if not f.exists():
+        return log("fig_linmnist_merged_9/8 skipped: results/linmnist/merged.csv not found")
+    mg = read_csv(f)
+    for setting, name in ((SETTINGS[1], "fig_linmnist_merged_9"), (SETTINGS[2], "fig_linmnist_merged_8")):
+        panels = [[dict(method=r["method"], N=int(r["N"]), mean=float(r["mean"]), err=float(r["std"]))
+                   for r in mg if r["classes"] == setting and int(r["train_per_class"]) == s] for s in TRAIN]
+        fig, rep = accuracy_figure(name, panels, (122, 40), (10, 90), [20, 40, 60, 80], "1-NN accuracy (%)",
+                                   legend=True)
+        save(fig, name)
+        log(f"figures/{name}.{{pdf,png}}: {rep}")
+
+
 def fig_chinese():
     f = RESULTS / "chinese" / "accuracy_50000.csv"
     if not f.exists():
@@ -437,6 +471,7 @@ def main(argv=None):
             log("LaTeX with newtxtext / newtxmath not found: matplotlib's text rendering is used")
         apply_style(usetex)
         fig_linmnist()
+        fig_linmnist_merged()
         fig_chinese()
         fig_recovery_wide()
 

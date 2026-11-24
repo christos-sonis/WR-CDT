@@ -4,11 +4,13 @@ Data: ``wrcdt.data.linmnist(500, 42)``: 10 digits x 500 images, 128 x 128, each 
 Profiles: R-CDT and WR-CDT of every image on 256 directions, 300 radii, 64 quantile levels; N = 2, 4, ..., 256
 directions by subsampling.  Protocol: 1-NN with 11, 25 and 50 random training images per class, the rest is test;
 20 random splits per training size (rng = default_rng([42, size])), the same for all methods and all N.
-Merged classes (N = 256, 50 training images per class, the same 20 splits): training and test labels relabelled
-before 1-NN, (i) 6 and 9 merged (9 classes), (ii) 6 and 9 as well as 2 and 5 merged (8 classes).
+Merged classes (all N, 11, 25 and 50 training images per original digit, the same 20 splits): training and test
+labels relabelled before 1-NN, (i) 6 and 9 merged (9 classes), (ii) 6 and 9 as well as 2 and 5 merged (8 classes).
+Relabelling does not change the nearest neighbour, so the merged results come from the same 1-NN decisions.
 
-Outputs (results/linmnist/): accuracy.csv (mean and std over the splits), accuracy_per_split.csv,
-merged.csv, merged_per_split.csv.  Profiles are cached in cache/linmnist/ (resumable, chunks of 500 images).
+Outputs (results/linmnist/): accuracy.csv (mean and std over the splits), accuracy_per_split.csv (10 classes);
+merged.csv, merged_per_split.csv (9 and 8 classes).  Profiles are cached in cache/linmnist/ (resumable, chunks of
+500 images).
 
     python experiments/linmnist.py [--jobs 12] [--estimate-only]
 """
@@ -30,8 +32,7 @@ from wrcdt.parallel import default_jobs, pmap
 CLASS_SIZE, SEED, RADII, SPLITS = 500, 42, 300, 20
 TRAIN = (11, 25, 50)
 CHUNK = 500
-MERGED_N, MERGED_TRAIN = 256, 50
-SETTINGS = (("10 classes", {}), ("6&9 merged (9 classes)", {9: 6}), ("6&9 and 2&5 merged (8 classes)", {9: 6, 5: 2}))
+MERGED = (("6&9 merged (9 classes)", {9: 6}), ("6&9 and 2&5 merged (8 classes)", {9: 6, 5: 2}))
 OUT = RESULTS / "linmnist"
 CDIR = CACHE / "linmnist"
 
@@ -100,6 +101,7 @@ def main(argv=None):
     del images
     splits = {s: list(random_class_splits(labels, s, SPLITS, np.random.default_rng([SEED, s]))) for s in TRAIN}
     rows, per_split, merged_split = [], [], []
+    relabel = {setting: np.array([mapping.get(int(c), int(c)) for c in range(10)]) for setting, mapping in MERGED}
     for method in METHODS:
         name, key, kind = method
         t0 = time.time()
@@ -112,28 +114,31 @@ def main(argv=None):
                     acc = float(np.mean(pred == labels[test]))
                     accs.append(acc)
                     per_split.append(dict(method=name, N=n, train_per_class=s, split=i, accuracy=acc))
-                    if n == MERGED_N and s == MERGED_TRAIN:
-                        for setting, mapping in SETTINGS:
-                            relabel = np.vectorize(lambda c: mapping.get(int(c), int(c)))
-                            merged_split.append(dict(method=name, N=n, train_per_class=s, classes=setting, split=i,
-                                                     accuracy=float(np.mean(relabel(pred) == relabel(labels[test])))))
+                    for setting, f in relabel.items():
+                        merged_split.append(dict(method=name, N=n, train_per_class=s, classes=setting, split=i,
+                                                 accuracy=float(np.mean(f[pred] == f[labels[test]]))))
                 m, sd = mean_std(accs)
                 rows.append(dict(method=name, N=n, train_per_class=s, mean=m, std=sd, splits=len(accs)))
             del D
         log(f"{name}: distances and 1-NN for all N in {time.time() - t0:.0f} s")
     write_csv(OUT / "accuracy.csv", rows)
     write_csv(OUT / "accuracy_per_split.csv", per_split)
+    groups = {}
+    for r in merged_split:
+        groups.setdefault((r["classes"], r["method"], r["N"], r["train_per_class"]), []).append(r["accuracy"])
+    order = lambda k: ([st for st, _ in MERGED].index(k[0]), [m[0] for m in METHODS].index(k[1]), k[2], k[3])  # noqa: E731
     merged = []
-    for name, _, _ in METHODS:
-        for setting, _ in SETTINGS:
-            m, sd = mean_std([r["accuracy"] for r in merged_split if r["method"] == name and r["classes"] == setting])
-            merged.append(dict(method=name, N=MERGED_N, train_per_class=MERGED_TRAIN, classes=setting, mean=m, std=sd,
-                               splits=SPLITS))
+    for (setting, name, n, s), accs in sorted(groups.items(), key=lambda kv: order(kv[0])):
+        m, sd = mean_std(accs)
+        merged.append(dict(method=name, N=n, train_per_class=s, classes=setting, mean=m, std=sd, splits=len(accs)))
     write_csv(OUT / "merged.csv", merged)
     write_csv(OUT / "merged_per_split.csv", merged_split)
-    for name, _, _ in METHODS:
-        r = {s: next(x for x in rows if x["method"] == name and x["N"] == 256 and x["train_per_class"] == s) for s in TRAIN}
-        log(f"N = 256: {name:9s} " + "  ".join(f"{s}/class {100 * r[s]['mean']:.2f} ± {100 * r[s]['std']:.2f}" for s in TRAIN))
+    for setting, table in [("10 classes", rows)] + [(st, [r for r in merged if r["classes"] == st]) for st, _ in MERGED]:
+        for name, _, _ in METHODS:
+            r = {s: next(x for x in table if x["method"] == name and x["N"] == 256 and x["train_per_class"] == s)
+                 for s in TRAIN}
+            log(f"N = 256, {setting}: {name:9s} "
+                + "  ".join(f"{s}/class {100 * r[s]['mean']:.2f} ± {100 * r[s]['std']:.2f}" for s in TRAIN))
     log(f"LinMNIST done in {hms(time.time() - t_start)}; results in {OUT}")
 
 
