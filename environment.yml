@@ -1,0 +1,24 @@
+# Conda environment with the exact versions used for the results in results/ (conda-forge, linux-64).
+#
+#   conda env create -f environment.yml          # creates the environment "wrcdt" and installs this package (-e .)
+#   conda activate wrcdt
+#
+# The figures are typeset with LaTeX (newtxtext / newtxmath) and need latex and dvipng from the system
+# (e.g. TeX Live); without them, experiments/make_figures_tables.py falls back to matplotlib's own text rendering.
+name: wrcdt
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11.16
+  - numpy=2.4.6
+  - scipy=1.17.1
+  - matplotlib-base=3.11.2
+  - threadpoolctl=3.7.0
+  - pycairo=1.29.1
+  - pytest=9.1.1
+  - libopenblas=0.3.34
+  - libblas=3.11.0=*openblas
+  - pip=26.2.1
+  - pip:
+      - -e .

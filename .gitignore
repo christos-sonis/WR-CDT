@@ -1,0 +1,19 @@
+# intermediate files of the experiments (profiles, distance chunks, logs); recomputed when deleted
+cache/
+
+# data (see README, "Data"): MNIST is downloaded, the CASIA selection is installed by hand
+data/*
+!data/README.md
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store

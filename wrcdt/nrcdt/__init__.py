@@ -14,8 +14,12 @@ Sub-modules (mirroring the Julia files in ``src/``):
 * :mod:`nrcdt.radon_cdt`            -- ``RadonCDT`` and normalisations
 * :mod:`nrcdt.test_images`          -- academic shapes, ``render``, dataset helpers
 * :mod:`nrcdt.data_transformations` -- random affine transformations and noise
-* :mod:`nrcdt.classify`             -- nearest-neighbour / SVM evaluation, plots
 * :mod:`nrcdt.datasets`             -- MNIST download and CASIA selection loader
+
+WR-CDT repository: this sub-package is a copy of the Python port ``nrcdt`` 0.1.0 (MIT licence, see LICENSE in
+this folder).  All modules are unchanged except this file: the module ``classify`` (nearest-neighbour / SVM
+evaluation and plots of the earlier papers) is not used by the WR-CDT experiments and was left out, so its
+import and its entry in ``__all__`` were removed.
 """
 
 from ._random import get_rng, seed
@@ -30,7 +34,7 @@ from .radon_cdt import (
     mean_normalization,
     normalization,
 )
-from . import test_images, data_transformations, classify, datasets
+from . import test_images, data_transformations, datasets
 
 __version__ = "0.1.0"
 
@@ -48,6 +52,5 @@ __all__ = [
     "filter_angles",
     "test_images",
     "data_transformations",
-    "classify",
     "datasets",
 ]
