@@ -16,6 +16,7 @@ dependencies:
   - matplotlib-base=3.11.2
   - threadpoolctl=3.7.0
   - pycairo=1.29.1
+  - h5py=3.16.0            # reads the CASIA selection in its original .jld2 (HDF5) format
   - pytest=9.1.1
   - libopenblas=0.3.34
   - libblas=3.11.0=*openblas

@@ -11,6 +11,8 @@ Figures in figures/ (drawn at their printed size for a 122 mm text width, LNCS):
   fig_linmnist       122.00 x 40.00 mm  three panels (11, 25, 50 per class), legend below
   fig_linmnist_merged_9, fig_linmnist_merged_8   the same with 9 and with 8 classes (122.00 x 40.00 mm)
   fig_chinese         46.36 x 34.00 mm  50 000 queries
+  fig_chinese_overlay_nolabels  46.36 x 47.95 mm  50 000 queries (opaque) and 5000 queries (dashed, transparent),
+                     no axis labels, legend below
   fig_recovery_wide  122.00 x 22.86 mm  template, query and recovered map for two pairs (needs the CASIA data)
 The text of the figures is typeset by LaTeX with newtxtext / newtxmath (the paper's fonts) when latex and
 dvipng are available; otherwise matplotlib's own text rendering is used (Times-like STIX fonts) and the layout
@@ -428,6 +430,59 @@ def fig_chinese():
     log(f"figures/fig_chinese.{{pdf,png}}: {rep}")
 
 
+def fig_chinese_overlay_nolabels():
+    """50 000 queries as in fig_chinese, the 5000 queries behind them (same colours, dashed, transparent, no
+    markers or error bars); no axis labels; legend below (methods in two columns, then the two query sets).  The
+    axes have the size of fig_chinese's (46.36 x 34 mm without legend); the legend adds its height."""
+    f50, f5 = RESULTS / "chinese" / "accuracy_50000.csv", RESULTS / "chinese" / "accuracy_5000.csv"
+    if not (f50.exists() and f5.exists()):
+        return log("fig_chinese_overlay_nolabels skipped: results/chinese/accuracy_{5000,50000}.csv not found")
+    fid = "fig_chinese_overlay_nolabels"
+    rows = lambda f: [dict(method=r["method"], N=int(r["N"]), mean=float(r["accuracy"]), err=float(r["binomial_se"]))  # noqa: E731
+                      for r in read_csv(f)]
+    main, second = rows(f50), rows(f5)
+    ov = dict(ls=(0, (3.0, 1.5)), lw=1.0, alpha=0.35, zorder=1)
+    W, H0 = 46.36 * MM, 34 * MM
+    fig = plt.figure(figsize=(W, H0))
+    ax = fig.add_axes([0.2, 0.2, 0.6, 0.6])
+    for name in METHOD_STYLE:                       # 5000 queries, behind
+        sub = sorted((r for r in second if r["method"] == name), key=lambda r: r["N"])
+        ax.plot([r["N"] for r in sub], [100 * r["mean"] for r in sub], color=METHOD_STYLE[name]["color"], **ov)
+    for name in METHOD_STYLE:                       # 50 000 queries: opaque, markers, binomial standard errors
+        sub = sorted((r for r in main if r["method"] == name), key=lambda r: r["N"])
+        ax.errorbar([r["N"] for r in sub], [100 * r["mean"] for r in sub], [100 * r["err"] for r in sub],
+                    capsize=ERRORBAR["capsize"], elinewidth=ERRORBAR["linewidth"], capthick=ERRORBAR["linewidth"],
+                    **_kw(name))
+    ax.set_xscale("log", base=2)
+    ax.set_xticks(ANGLES, [str(n) for n in ANGLES])
+    ax.set_xlim(1.7, 300)
+    ax.set_yticks([0, 20, 40, 60, 80, 100], [str(v) for v in (0, 20, 40, 60, 80, 100)])
+    ax.set_ylim(-3, 103)
+    ax.minorticks_off()
+    ax.grid(**GRID)
+    ax.set_axisbelow(True)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    usetex = plt.rcParams["text.usetex"]
+    q50, q5 = (r"50\,000 queries", r"5\,000 queries") if usetex else ("50 000 queries", "5 000 queries")
+    mh = [Line2D([], [], **_kw(n)) for n in METHOD_STYLE]
+    sh = [Line2D([], [], color="#3d3d3a", ls="-", lw=0.9, label=q50),
+          Line2D([], [], color="#3d3d3a", ls=ov["ls"], lw=ov["lw"], alpha=ov["alpha"], label=q5)]
+    ncol = 2
+    grid = [mh[i:i + ncol] for i in range(0, len(mh), ncol)] + [sh]
+    grid = [r + [Line2D([], [], ls="none", label="") for _ in range(ncol - len(r))] for r in grid]
+    hs = [grid[r][c] for c in range(ncol) for r in range(len(grid))]    # the legend is filled column by column
+    leg = fig.legend(hs, [h.get_label() for h in hs], loc="lower center", ncol=ncol, fontsize=7, handlelength=2.0,
+                     columnspacing=1.0, frameon=False, borderpad=0, borderaxespad=0)
+    gap = 1.2 * MM
+    fig.canvas.draw()
+    H = H0 + leg.get_window_extent(fig.canvas.get_renderer()).height / fig.dpi + gap
+    fig.set_size_inches(W, H)
+    rep = _fit_row(fig, [ax], W, H, 0.0, leg, gap, fid)
+    save(fig, fid)
+    log(f"figures/{fid}.{{pdf,png}}: {rep}")
+
+
 def fig_recovery_wide():
     f = RESULTS / "recovery" / "per_pair.csv"
     if not f.exists():
@@ -473,6 +528,7 @@ def main(argv=None):
         fig_linmnist()
         fig_linmnist_merged()
         fig_chinese()
+        fig_chinese_overlay_nolabels()
         fig_recovery_wide()
 
 
