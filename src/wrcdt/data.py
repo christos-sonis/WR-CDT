@@ -33,10 +33,10 @@ from pathlib import Path
 
 import numpy as np
 
-from . import nrcdt
-from .nrcdt.data_transformations import RandomAffineTransformation
-from .nrcdt.datasets import load_casia, load_mnist
-from .nrcdt.test_images import extend_image, generate_ml_classes
+import nrcdt
+from nrcdt.data_transformations import RandomAffineTransformation
+from nrcdt.datasets import load_casia, load_mnist
+from nrcdt.test_images import extend_image, generate_ml_classes
 
 __all__ = ["data_dir", "LINMNIST_AFFINE", "CHINESE_AFFINE", "DIGITS", "linmnist_sources", "linmnist",
            "chinese_templates", "chinese_stream", "check", "download_mnist", "install_casia"]
@@ -62,8 +62,8 @@ FILES = {**MNIST_FILES, **CASIA_FILES}
 
 
 def data_dir() -> Path:
-    """``$WRCDT_DATA`` if set, else the folder ``data`` next to the package (the repository's ``data/``)."""
-    return Path(os.environ.get("WRCDT_DATA", Path(__file__).resolve().parents[1] / "data"))
+    """``$WRCDT_DATA`` if set, else the repository's ``data/`` (two levels above this package: ``src/wrcdt/``)."""
+    return Path(os.environ.get("WRCDT_DATA", Path(__file__).resolve().parents[2] / "data"))
 
 
 def _sha256(path: Path) -> str:

@@ -1,6 +1,6 @@
 """nrcdt's Radon transform at explicit angles.
 
-:class:`wrcdt.nrcdt.RadonTransform` only takes the *number* of equispaced angles 2 pi k / n.  WR-CDT needs the
+:class:`radon_transform.equispaced.RadonTransform` (= :class:`nrcdt.RadonTransform`) only takes the *number* of equispaced angles 2 pi k / n.  WR-CDT needs the
 same transform at arbitrary (adapted) directions.  :class:`RadonTransform` below accepts either a number of
 angles (then it is the original class) or an array of angles in radians.  Only the constructor and
 ``angles_grid`` differ; the ray integration is inherited unchanged, because it already works for any angle.
@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from .nrcdt.radon_transform import RadonTransform as _NrcdtRadonTransform
+from .equispaced import RadonTransform as _NrcdtRadonTransform
 
 __all__ = ["RadonTransform"]
 

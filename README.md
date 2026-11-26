@@ -7,7 +7,9 @@ This is the code repository of the paper
 
 It contains the WR-CDT and its orbit distance (Python package `wrcdt`), the earlier descriptors it is compared
 with (R-CDT, mNR-CDT, tvNR-CDT, aNR-CDT; in Python and, for all but the tvNR-CDT, in Julia), the experiments of
-Section 6 of the paper, and all their results, tables and figures.
+Section 6 of the paper, and all their results, tables and figures. The Python code in `src/` consists of three
+separate packages: `radon_transform` (the Radon transform), `nrcdt` (R-CDT, mNR-CDT, aNR-CDT) and `wrcdt`
+(the WR-CDT, the tvNR-CDT pooling, the orbit distance and the experiment code); see 4.1.
 
 **How to cite.** If you use this code, please cite the paper above (not yet published; a BibTeX entry will be
 added here on publication).
@@ -92,7 +94,7 @@ product per frequency (`pairwise_orbit_distances`).
     X^W_μ(u, φ_c) = (X_μ(u, θ_c) − ⟨m, θ_c⟩) / √(θ_cᵀ Σ θ_c).
 
   The adapted directions are kept in the order of c (not sorted) and cover the full circle. nrcdt's Radon
-  transform only takes a number of equispaced angles; `wrcdt.radon.RadonTransform` (a subclass) accepts
+  transform only takes a number of equispaced angles; `radon_transform.RadonTransform` (a subclass) accepts
   explicit angles and inherits the ray integration unchanged (identical sinograms on equispaced angles, tested).
 - **Moments in nrcdt's frame.** The h × w image is embedded with pixel side s = √2 / max(h, w), x to the right
   and y up; m and Σ are the weighted moments of the pixel centres, and Σ gets + (s²/12) I because the pixels are
@@ -394,6 +396,17 @@ Matplotlib 3.11.2, OpenBLAS 0.3.34, pycairo 1.29.1, h5py 3.16.0). The figures ar
 `newtx` fonts, e.g. from TeX Live); without them the figure script falls back to matplotlib's own text
 rendering. Without conda: `pip install -e .` in an environment with Python ≥ 3.11.
 
+The installation provides three Python packages from `src/` (4.1): `radon_transform` (the sampled Radon
+transform), `nrcdt` (R-CDT, mNR-CDT, aNR-CDT; Python port of NormalizedRadonCDT.jl) and `wrcdt` (the WR-CDT,
+the orbit distance and the experiment code). Each can be imported on its own, e.g.
+
+```python
+from radon_transform import RadonTransform          # equispaced (number) or explicit (array) angles
+from nrcdt import RadonCDT, max_normalization        # R-CDT and the NR-CDTs
+from wrcdt.wr_cdt import wr_cdt                      # WR-CDT profile of an image
+from wrcdt.orbit import orbit_search                 # orbit distance over O(2)
+```
+
 ### 3.2 Data
 
 ```sh
@@ -462,19 +475,24 @@ data, and the figures as PDF (at their printed size for a 122 mm text width) and
 ```
 README.md                   this file
 environment.yml             conda environment with pinned versions
-pyproject.toml              the Python package wrcdt
-wrcdt/                      the package
-  wr_cdt.py                   WR-CDT profile (adapted directions, exact normalisation, half-step correction)
-  radon.py                    nrcdt's Radon transform at explicit angles
-  descriptors.py              the five descriptors of the paper, subsampling to N directions
-  orbit.py                    orbit distance: FFT grid search, all pairs, brute force, refinement
-  distances.py                distance matrices (Euclidean, orbit)
-  knn.py                      random class splits, 1-NN
-  recovery.py                 recovery of affine maps (point-measure profiles, raster queries, errors)
-  data.py                     LinMNIST, CASIA characters, data download and checks (python -m wrcdt.data)
-  parallel.py                 process pool
-  nrcdt/                      the earlier R-CDT code (Python port of NormalizedRadonCDT.jl, MIT)
-  sparse_nrcdt/               point-measure implementation (Python port of SparseNRCDT.jl)
+pyproject.toml              the Python packages radon_transform, nrcdt, wrcdt
+src/                        the Python code: three separate packages, each depending only on those above it
+  radon_transform/            the sampled Radon transform (shared by all descriptors)
+    equispaced.py               nrcdt's Radon transform at equispaced angles (MIT, LICENSE)
+    explicit.py                 the same at explicit angles (subclass; the ray integration is inherited)
+  nrcdt/                      the NR-CDTs: Python port of NormalizedRadonCDT.jl (MIT, LICENSE)
+    radon_cdt.py                R-CDT, normalisation, mNR-CDT, aNR-CDT
+    test_images.py, data_transformations.py, datasets.py   data generation, affine maps, MNIST / CASIA loaders
+  wrcdt/                      the WR-CDT of the paper
+    wr_cdt.py                   WR-CDT profile (adapted directions, exact normalisation, half-step correction)
+    descriptors.py              the five descriptors of the paper, subsampling to N directions
+    orbit.py                    orbit distance: FFT grid search, all pairs, brute force, refinement
+    distances.py                distance matrices (Euclidean, orbit)
+    knn.py                      random class splits, 1-NN
+    recovery.py                 recovery of affine maps (point-measure profiles, raster queries, errors)
+    data.py                     LinMNIST, CASIA characters, data download and checks (python -m wrcdt.data)
+    parallel.py                 process pool
+    sparse_nrcdt/               point-measure implementation (Python port of SparseNRCDT.jl)
 julia/                      NormalizedRadonCDT.jl: the baselines in Julia (MIT)
 experiments/
   linmnist.py                 LinMNIST and merged classes
@@ -499,11 +517,12 @@ cache/                      intermediate files and logs (not in git)
 
 | part | origin | changes |
 |---|---|---|
-| `wrcdt/nrcdt/` | Python port of NormalizedRadonCDT.jl, the code of the two papers of Beckmann, Beinert and Bresch cited above (MIT licence, `wrcdt/nrcdt/LICENSE`) | none, except that `classify.py` (evaluation of the earlier papers) is left out and its import removed from `__init__.py` |
-| `wrcdt/sparse_nrcdt/` | Python port of SparseNRCDT.jl 0.3.0 by Jonas Bresch | none, except that `orbit_classifier.py` and `test_data.py` are left out and their imports removed from `__init__.py` |
+| `src/nrcdt/` | Python port of NormalizedRadonCDT.jl, the code of the two papers of Beckmann, Beinert and Bresch cited above (MIT licence, `src/nrcdt/LICENSE`) | none, except that `classify.py` (evaluation of the earlier papers) is left out and its import removed from `__init__.py`, and that `radon_transform.py` is moved to `src/radon_transform/equispaced.py` (unchanged), from where `__init__.py` and `radon_cdt.py` import it |
+| `src/radon_transform/equispaced.py` | `radon_transform.py` of the same port (MIT licence, `src/radon_transform/LICENSE`) | none |
+| `src/wrcdt/sparse_nrcdt/` | Python port of SparseNRCDT.jl 0.3.0 by Jonas Bresch | none, except that `orbit_classifier.py` and `test_data.py` are left out and their imports removed from `__init__.py` |
 | `julia/` | NormalizedRadonCDT.jl (`src/`, `test/`, `Project.toml`, `Manifest.toml`; MIT licence, `julia/LICENSE`) | none (new `README.md`); the tvNR-CDT has no Julia implementation |
-| `wrcdt/radon.py` | nrcdt's Radon transform, extended to explicit angles | new subclass; the ray integration is inherited |
-| `wrcdt/wr_cdt.py`, `orbit.py`, `descriptors.py`, `recovery.py`, `data.py`, … | written for the paper | |
+| `src/radon_transform/explicit.py` | nrcdt's Radon transform, extended to explicit angles | new subclass; the ray integration is inherited |
+| `src/wrcdt/wr_cdt.py`, `orbit.py`, `descriptors.py`, `recovery.py`, `data.py`, … | written for the paper | |
 
 ### 4.3 Data
 
@@ -529,5 +548,5 @@ cache/                      intermediate files and logs (not in git)
 ### 4.4 Licence
 
 MIT licence (`LICENSE`), copyright Christos Sonis, Jonas Bresch, Gitta Kutyniok. The earlier code keeps its
-own MIT licence and copyright notice (Matthias Beckmann, Robert Beinert, Jonas Bresch): `wrcdt/nrcdt/LICENSE`
-and `julia/LICENSE`. The data are not covered by these licences (4.3).
+own MIT licence and copyright notice (Matthias Beckmann, Robert Beinert, Jonas Bresch): `src/nrcdt/LICENSE`,
+`src/radon_transform/LICENSE` and `julia/LICENSE`. The data are not covered by these licences (4.3).

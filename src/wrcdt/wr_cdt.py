@@ -12,7 +12,7 @@ quantile function of the projection of mu onto the adapted direction theta_k, no
   transform at angle theta integrates along {x cos theta + y sin theta = t}.
 * Moments m, Sigma: of the image as a sum of uniformly filled pixel squares, i.e. weighted moments of the pixel
   centres plus (ps^2 / 12) I in Sigma.
-* Q_k: nrcdt's R-CDT at the angle of theta_k -- nrcdt's Radon transform (``wrcdt.radon``, explicit angles) on
+* Q_k: nrcdt's R-CDT at the angle of theta_k -- nrcdt's Radon transform (``radon_transform``, explicit angles) on
   ``radii`` radii in [-1, 1] and nrcdt's CDT, 64 quantile levels k / 65.
 * Half-step correction: nrcdt's CDT assigns the cumulative mass of radial sample j to the grid point t_j and
   interpolates, so its quantiles lie exactly half a radial step Dr = 2 / (radii - 1) below the exact ones.
@@ -30,8 +30,8 @@ import math
 
 import numpy as np
 
-from .nrcdt import RadonCDT
-from .radon import RadonTransform
+from nrcdt import RadonCDT
+from radon_transform import RadonTransform
 
 NQ = 64
 N_FULL = 256

@@ -2,8 +2,8 @@
 
 import numpy as np
 
-from wrcdt.nrcdt import RadonTransform as OriginalRadonTransform
-from wrcdt.radon import RadonTransform
+from nrcdt import RadonTransform as OriginalRadonTransform
+from radon_transform import RadonTransform
 
 
 def test_explicit_angles_equal_equispaced_angles():

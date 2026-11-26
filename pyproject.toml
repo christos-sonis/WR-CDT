@@ -26,11 +26,15 @@ dependencies = [
 [project.optional-dependencies]
 test = ["pytest"]
 
+# Three packages in src/: the Radon transform, the NR-CDTs (Python port of NormalizedRadonCDT.jl) and the WR-CDT.
 [tool.setuptools]
-packages = ["wrcdt", "wrcdt.nrcdt", "wrcdt.sparse_nrcdt"]
+package-dir = { "" = "src" }
+packages = ["radon_transform", "nrcdt", "wrcdt", "wrcdt.sparse_nrcdt"]
 
 [tool.setuptools.package-data]
-"wrcdt.nrcdt" = ["LICENSE"]
+"radon_transform" = ["LICENSE"]
+"nrcdt" = ["LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]

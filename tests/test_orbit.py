@@ -3,7 +3,7 @@
 import numpy as np
 
 from wrcdt.distances import bank
-from wrcdt.nrcdt.data_transformations import affine_warp
+from nrcdt.data_transformations import affine_warp
 from wrcdt.orbit import apply_group, orbit_distance_bruteforce, orbit_search, pairwise_orbit_distances
 from wrcdt.wr_cdt import wr_cdt
 

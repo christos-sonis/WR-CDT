@@ -15,8 +15,8 @@ This folder contains the original Julia package `NormalizedRadonCDT` of
 
 Please cite these papers if you use the code.  The files in `src/`, `test/`, `Project.toml` and
 `Manifest.toml` are unchanged; the licence is MIT (`LICENSE`, copyright Matthias Beckmann, Robert Beinert,
-Jonas Bresch).  The Python package `wrcdt.nrcdt` of this repository is a translation of this package and is
-what the experiments of the WR-CDT paper use.
+Jonas Bresch).  The Python packages `nrcdt` and `radon_transform` (`src/`) of this repository are a translation of this
+package and are what the experiments of the WR-CDT paper use.
 
 ## Contents
 

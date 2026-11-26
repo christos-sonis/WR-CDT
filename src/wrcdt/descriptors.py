@@ -21,8 +21,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from .nrcdt import RadonCDT, max_normalization, mean_normalization, normalization
-from .radon import RadonTransform
+from nrcdt import RadonCDT, max_normalization, mean_normalization, normalization
+from radon_transform import RadonTransform
 from .wr_cdt import N_FULL, NQ, wr_cdt
 
 ANGLES = (2, 4, 8, 16, 32, 64, 128, 256)

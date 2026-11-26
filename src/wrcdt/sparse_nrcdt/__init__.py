@@ -17,7 +17,7 @@ WR-CDT repository: the modules below are copied unchanged; ``orbit_classifier.py
 ``test_data.py`` are not used by the WR-CDT experiments and were left out, so this file no
 longer imports them.  The point-measure implementation is used for the recovery of affine
 maps (``wrcdt.recovery``); the classification experiments use the raster pipeline of
-``wrcdt.nrcdt``.
+``nrcdt``.
 
 Conventions: point clouds are 2 x N arrays (columns are points), quantile profiles are
 ``q x K`` arrays (rows = quantile levels, columns = directions), and feature vectors are

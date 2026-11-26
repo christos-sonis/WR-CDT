@@ -4,7 +4,7 @@ Python port of ``src/RadonCDT.jl``.
 
 * :class:`RadonCDT` applies the cumulative distribution transform (CDT) to
   every column (angle) of the sinogram produced by a
-  :class:`~nrcdt.radon_transform.RadonTransform`.
+  :class:`~radon_transform.equispaced.RadonTransform`.
 * :class:`NormRadonCDT` standardises every quantile function (zero mean,
   unit standard deviation per angle).
 * :class:`MaxNormRadonCDT` / :class:`MeanNormRadonCDT` reduce the normalised
@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from .radon_transform import RadonTransform
+from radon_transform.equispaced import RadonTransform
 
 __all__ = [
     "RadonCDT",

@@ -11,12 +11,15 @@ Modules
   knn           random class splits, 1-NN
   recovery      recovery of a known affine map (point-measure implementation)
   data          LinMNIST and the CASIA characters; data download / installation
-  radon         nrcdt's Radon transform at explicit angles
   parallel      process pool
-Sub-packages (earlier code, copied)
-  nrcdt         Python port of NormalizedRadonCDT.jl (Beckmann, Beinert, Bresch; MIT): Radon transform, R-CDT,
-                mNR-/aNR-CDT, data generation
-  sparse_nrcdt  Python port of SparseNRCDT.jl (Bresch): exact projections of point measures, whitening
+Sub-package (earlier code, copied)
+  sparse_nrcdt  Python port of SparseNRCDT.jl (Bresch): exact projections of point measures, whitening; the
+                point-measure implementation of the WR-CDT used for the recovery of affine maps
+
+Separate packages of this repository (``src/``) that wrcdt builds on
+  radon_transform  the sampled Radon transform at equispaced or explicit angles
+  nrcdt            Python port of NormalizedRadonCDT.jl (Beckmann, Beinert, Bresch; MIT): R-CDT, mNR-/aNR-CDT,
+                   data generation
 """
 
 __version__ = "1.0.0"
