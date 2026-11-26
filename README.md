@@ -391,23 +391,45 @@ conda env create -f environment.yml          # Python 3.11 and pinned packages; 
 conda activate wrcdt
 ```
 
+Creating the environment downloads all packages and can take a while (19 min on our workstation).
 `environment.yml` pins the exact versions that produced the results (Python 3.11.16, NumPy 2.4.6, SciPy 1.17.1,
 Matplotlib 3.11.2, OpenBLAS 0.3.34, pycairo 1.29.1, h5py 3.16.0). The figures are typeset with LaTeX (`latex`, `dvipng`, the
 `newtx` fonts, e.g. from TeX Live); without them the figure script falls back to matplotlib's own text
-rendering. Without conda: `pip install -e .` in an environment with Python ≥ 3.11.
+rendering. Without conda: `pip install -e ".[test]"` in an environment with Python ≥ 3.11 (`[test]` adds
+pytest, needed for 3.4; the tests also pass with the newest, unpinned packages).
+
+### 3.2 Using the WR-CDT on your own images
 
 The installation provides three Python packages from `src/` (4.1): `radon_transform` (the sampled Radon
 transform), `nrcdt` (R-CDT, mNR-CDT, aNR-CDT; Python port of NormalizedRadonCDT.jl) and `wrcdt` (the WR-CDT,
-the orbit distance and the experiment code). Each can be imported on its own, e.g.
+the orbit distance and the experiment code). An image is a 2-D array of non-negative grey values;
+`wr_cdt(image, radii)` returns its WR-CDT profile, 64 quantile levels × 256 directions, where `radii` is the
+number of radial samples of the Radon transform (the experiments use 300 for LinMNIST and 850 for the Chinese
+characters). `orbit_search` gives the orbit distance between two profiles and the grid rotation or reflection
+that attains it:
 
 ```python
-from radon_transform import RadonTransform          # equispaced (number) or explicit (array) angles
-from nrcdt import RadonCDT, max_normalization        # R-CDT and the NR-CDTs
-from wrcdt.wr_cdt import wr_cdt                      # WR-CDT profile of an image
-from wrcdt.orbit import orbit_search                 # orbit distance over O(2)
+import numpy as np
+from nrcdt.data_transformations import affine_warp
+from wrcdt.orbit import orbit_search
+from wrcdt.wr_cdt import wr_cdt
+
+F = np.zeros((64, 64)); F[14:50, 22:28] = 1; F[14:20, 28:46] = 1; F[30:35, 28:40] = 1   # a block letter F
+L = np.zeros((64, 64)); L[14:50, 20:27] = 1; L[43:50, 27:46] = 1                        # a block letter L
+A = np.array([[0.8, -0.3], [0.2, 0.7]]) @ np.diag([-1.0, 1.0])     # an affine map with a reflection
+X = wr_cdt(F, radii=300)                       # 64 quantile levels x 256 directions
+Y = wr_cdt(affine_warp(F, A), radii=300)       # the F, mapped by A and resampled bilinearly
+Z = wr_cdt(L, radii=300)
+r = orbit_search(X, Y)                         # minimum over all circular shifts, with and without reversal
+print(f"{r.distance:.3f} {r.reflected}")       # 0.004 True: the affine copy is close, the reflection is detected
+print(f"{orbit_search(X, Z).distance:.3f}")    # 0.114: a different letter is far away
 ```
 
-### 3.2 Data
+The profile on N < 256 directions is `X[:, ::256 // N]`. The baselines are in `wrcdt.descriptors` (`rcdt`,
+`pooled`, `descriptor`), the recovery of an affine map in `wrcdt.recovery`, and the Radon transform at explicit
+angles is `radon_transform.RadonTransform`.
+
+### 3.3 Data
 
 ```sh
 python -m wrcdt.data download        # MNIST training images and labels (11 MB) and the CASIA selection (5 MB)
@@ -418,7 +440,7 @@ python -m wrcdt.data check           # SHA-256 checksums of all data files
 CASIA selection (`.jld2` or the converted `.npz`) after checking its checksum. The data live in `data/` (or in
 `$WRCDT_DATA`) and are not part of the repository (sources and terms: 4.3).
 
-### 3.3 Tests
+### 3.4 Tests
 
 ```sh
 python -m pytest            # 6 tests, about 10 s
@@ -430,7 +452,7 @@ that an affinely distorted copy (with a reflection) is much closer in the orbit 
 that the FFT search equals direct enumeration; and that the map recovery is exact (relative error < 10⁻⁹) for a
 point-measure copy.
 
-### 3.4 Experiments, tables and figures
+### 3.5 Experiments, tables and figures
 
 Run from the repository root. Each experiment prints a run-time estimate (measured on a sample) before it
 starts and writes its results to `results/`; intermediate files go to `cache/` (git-ignored).
@@ -447,6 +469,17 @@ starts and writes its results to `results/`; intermediate files go to `cache/` (
 The run times were measured on a shared 32-core workstation, with 12 worker processes for the Radon transforms
 (`--jobs`; they are memory-bound, more processes do not help) and 30 for the recovery. Options: `--jobs N`,
 `--estimate-only`. The main process uses at most 16 BLAS threads (`WRCDT_BLAS_THREADS`).
+
+**Checking a reproduction.** The experiments and the figure script overwrite the files in `results/` and
+`figures/` that are part of the repository, so after a run
+
+```sh
+git status --short results figures           # lists every file that differs from the published results
+```
+
+shows whether the run reproduced them. When we repeated LinMNIST, the recovery and the Chinese characters with
+5000 queries from a fresh copy, all their CSV files and all tables and PNG figures were byte-identical; only the
+PDFs differ, because they store their creation date (they render identically). `git checkout results figures` restores the published files.
 
 **Resuming.** The experiments store their intermediate results in chunks (LinMNIST profiles: 500 images;
 Chinese characters: 1000 queries; recovery: 250 pairs). A stopped run continues where it stopped when the same
