@@ -27,11 +27,17 @@ separate packages: `radon_transform` (the Radon transform), `nrcdt` (R-CDT, mNR-
 }
 ```
 
-The baselines are those of M. Beckmann, R. Beinert, J. Bresch, *Max-Normalized Radon Cumulative Distribution
-Transform for Limited Data Classification*, SSVM 2025, [doi:10.1007/978-3-031-92366-1_19](https://doi.org/10.1007/978-3-031-92366-1_19),
-and *Normalized Radon Cumulative Distribution Transforms for Invariance and Robustness in Optimal Transport Based
-Image Classification*, [arXiv:2506.08761](https://doi.org/10.48550/arXiv.2506.08761), 2025; please cite them too
-if you use the baselines.
+The baselines are those of M. Beckmann, R. Beinert, J. Bresch; please cite them too if you use the baselines:
+
+- *Max-Normalized Radon Cumulative Distribution Transform for Limited Data Classification*, SSVM 2025, LNCS 15667,
+  241–254, [doi:10.1007/978-3-031-92366-1_19](https://doi.org/10.1007/978-3-031-92366-1_19) (mNR-CDT);
+- *Generalizations of the Normalized Radon Cumulative Distribution Transform for Limited Data Recognition*,
+  J. Math. Imaging Vis. 68, 45 (2026), [doi:10.1007/s10851-026-01327-4](https://doi.org/10.1007/s10851-026-01327-4)
+  (tvNR-CDT);
+- *Normalized Radon Cumulative Distribution Transforms for Invariance and Robustness in Optimal Transport Based
+  Image Classification*, SIAM J. Imaging Sci. 19, 677–709 (2026),
+  [doi:10.1137/25M1767741](https://doi.org/10.1137/25M1767741), preprint
+  [arXiv:2506.08761](https://doi.org/10.48550/arXiv.2506.08761) (aNR-CDT).
 
 **Contents.**
 [1 Methods](#1-methods) ·
@@ -158,7 +164,9 @@ the same for all methods and all N.
 
 ### 2.1 LinMNIST
 
-- **Data.** The first 500 MNIST training images of each digit 1, …, 9, 0; pixel values below 0.666 set to 0,
+- **Data.** LinMNIST (M. Beckmann, N. Heilenkötter, *Equivariant Neural Networks for Indirect Measurements*,
+  SIAM J. Math. Data Sci. 6, 579–601 (2024), [doi:10.1137/23M1582862](https://doi.org/10.1137/23M1582862)), as in
+  Beckmann, Beinert and Bresch: the first 500 MNIST training images of each digit 1, …, 9, 0; pixel values below 0.666 set to 0,
   up-scaled by 2 (bilinear) and embedded into 128 × 128 (5000 images). Each image is transformed by its own
   random affine map: scaling of x and y by factors in (0.75, 1), rotation by (−180°, 180°), circular shift by
   (−20, 20) px, each operation about the image centre with bilinear resampling (`wrcdt.data.linmnist`,
@@ -225,6 +233,9 @@ mean and standard deviation over 20 splits ([PDF](figures/fig_linmnist.pdf)).*
 | tvNR-CDT | 51.48 ± 0.69 | 56.35 ± 0.57 | +4.87 | 59.37 ± 0.60 | +7.89 |
 | aNR-CDT | 45.20 ± 0.62 | 48.59 ± 0.69 | +3.39 | 51.19 ± 0.72 | +5.99 |
 | **WR-CDT** | **80.69 ± 0.49** | **83.21 ± 0.43** | **+2.52** | **85.40 ± 0.48** | **+4.71** |
+
+The gains are in percentage points. The paper states the WR-CDT gains relative to the 10-class accuracy:
+83.21 / 80.69 = +3.12 % and 85.40 / 80.69 = +5.84 %.
 
 <details>
 <summary>Merged classes: all N, 11 / 25 / 50 training images per original digit (six tables)</summary>
@@ -565,7 +576,7 @@ cache/                      intermediate files and logs (not in git)
 
 | part | origin | changes |
 |---|---|---|
-| `src/nrcdt/` | Python port of NormalizedRadonCDT.jl, the code of the two papers of Beckmann, Beinert and Bresch cited above (MIT licence, `src/nrcdt/LICENSE`) | none, except that `classify.py` (evaluation of the earlier papers) is left out and its import removed from `__init__.py`, and that `radon_transform.py` is moved to `src/radon_transform/equispaced.py` (unchanged), from where `__init__.py` and `radon_cdt.py` import it |
+| `src/nrcdt/` | Python port of NormalizedRadonCDT.jl, the code of the SSVM 2025 and SIAM J. Imaging Sci. papers of Beckmann, Beinert and Bresch cited above (MIT licence, `src/nrcdt/LICENSE`) | none, except that `classify.py` (evaluation of the earlier papers) is left out and its import removed from `__init__.py`, and that `radon_transform.py` is moved to `src/radon_transform/equispaced.py` (unchanged), from where `__init__.py` and `radon_cdt.py` import it |
 | `src/radon_transform/equispaced.py` | `radon_transform.py` of the same port (MIT licence, `src/radon_transform/LICENSE`) | none |
 | `src/wrcdt/sparse_nrcdt/` | Python port of SparseNRCDT.jl 0.3.0 by Jonas Bresch | none, except that `orbit_classifier.py` and `test_data.py` are left out and their imports removed from `__init__.py` |
 | `julia/` | NormalizedRadonCDT.jl (`src/`, `test/`, `Project.toml`, `Manifest.toml`; MIT licence, `julia/LICENSE`) | none (new `README.md`); the tvNR-CDT has no Julia implementation |
@@ -581,7 +592,7 @@ cache/                      intermediate files and logs (not in git)
 - **Chinese characters.** Source: P. Bliem, *Handwritten Chinese Character (Hanzi) Datasets*, Kaggle, 2020,
   [kaggle.com/datasets/pascalbliem/handwritten-chinese-character-hanzi-datasets](https://www.kaggle.com/datasets/pascalbliem/handwritten-chinese-character-hanzi-datasets)
   (the reference of the paper). Beckmann, Beinert and Bresch took the first 1000 classes of this data set and the
-  first image of each class as template (arXiv:2506.08761, Section 5.2) and distribute this selection with their
+  first image of each class as template (arXiv:2506.08761, Section 5.2, preprint of the SIAM J. Imaging Sci. paper) and distribute this selection with their
   code at [github.com/DrBeckmann/NR-CDT](https://github.com/DrBeckmann/NR-CDT)
   (`data/CASIA_selection/chinese_character.jld2`, SHA-256 `0af6a050…3a02ed7`); `python -m wrcdt.data
   download-casia` downloads it from there and checks the checksum.

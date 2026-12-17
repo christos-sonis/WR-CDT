@@ -10,8 +10,8 @@ This folder contains the original Julia package `NormalizedRadonCDT` of
 2. Matthias Beckmann, Robert Beinert, Jonas Bresch,
    '[Normalized Radon Cumulative Distribution Transforms for
    Invariance and Robustness in Optimal Transport Based
-   Image Classification](https://doi.org/10.48550/arXiv.2506.08761)',
-   arXiv:2506.08761, 2025.
+   Image Classification](https://doi.org/10.1137/25M1767741)',
+   SIAM Journal on Imaging Sciences 19 (2026), 677-709; preprint arXiv:2506.08761.
 
 Please cite these papers if you use the code.  The files in `src/`, `test/`, `Project.toml` and
 `Manifest.toml` are unchanged; the licence is MIT (`LICENSE`, copyright Matthias Beckmann, Robert Beinert,
