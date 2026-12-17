@@ -21,9 +21,7 @@ separate packages: `radon_transform` (the Radon transform), `nrcdt` (R-CDT, mNR-
   year          = {2026},
   eprint        = {2611.40043},
   archivePrefix = {arXiv},
-  primaryClass  = {math.OC},
-  doi           = {10.48550/arXiv.2611.40043},
-  url           = {https://arxiv.org/abs/2611.40043}
+  doi           = {10.48550/arXiv.2611.40043}
 }
 ```
 
