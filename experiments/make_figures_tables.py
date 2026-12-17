@@ -146,7 +146,7 @@ def chinese_tables():
             rows.append(row)
         write_table(out, f"table_{q}_queries", rows, ["method"] + [f"N = {n}" for n in ANGLES],
                     f"Chinese characters, 1000 templates, {q:,} queries: nearest-template accuracy (%) ± binomial "
-                    "standard error, against the number N of directions".replace(",", " "))
+                    "standard error, against the number N of directions".replace(f"{q:,}", f"{q:,}".replace(",", " ")))
     if data:
         rows = []
         for name in TABLE_ORDER:

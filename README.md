@@ -3,7 +3,8 @@
 This is the code repository of the paper
 
 > Christos Sonis, Jonas Bresch, Gitta Kutyniok,
-> **From Affine Transformations to Orthogonal Orbits: Injective Radon–CDT Representation**.
+> **From Affine Transformations to Orthogonal Orbits: A Radon-CDT Metric on Affine Classes**,
+> arXiv:2611.40043 [math.OC], 2026, [doi:10.48550/arXiv.2611.40043](https://doi.org/10.48550/arXiv.2611.40043).
 
 It contains the WR-CDT and its orbit distance (Python package `wrcdt`), the earlier descriptors it is compared
 with (R-CDT, mNR-CDT, tvNR-CDT, aNR-CDT; in Python and, for all but the tvNR-CDT, in Julia), the experiments of
@@ -11,8 +12,20 @@ Section 6 of the paper, and all their results, tables and figures. The Python co
 separate packages: `radon_transform` (the Radon transform), `nrcdt` (R-CDT, mNR-CDT, aNR-CDT) and `wrcdt`
 (the WR-CDT, the tvNR-CDT pooling, the orbit distance and the experiment code); see 4.1.
 
-**How to cite.** If you use this code, please cite the paper above (not yet published; a BibTeX entry will be
-added here on publication).
+**How to cite.** If you use this code, please cite the paper above:
+
+```bibtex
+@misc{SonisBreschKutyniok2026,
+  author        = {Sonis, Christos and Bresch, Jonas and Kutyniok, Gitta},
+  title         = {From Affine Transformations to Orthogonal Orbits: A {Radon-CDT} Metric on Affine Classes},
+  year          = {2026},
+  eprint        = {2611.40043},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.OC},
+  doi           = {10.48550/arXiv.2611.40043},
+  url           = {https://arxiv.org/abs/2611.40043}
+}
+```
 
 The baselines are those of M. Beckmann, R. Beinert, J. Bresch, *Max-Normalized Radon Cumulative Distribution
 Transform for Limited Data Classification*, SSVM 2025, [doi:10.1007/978-3-031-92366-1_19](https://doi.org/10.1007/978-3-031-92366-1_19),
@@ -310,7 +323,7 @@ error) and 5000 queries (dashed, transparent); the figure of the paper, without 
 | aNR-CDT | 61.68 ± 0.69 | 61.08 ± 0.22 |
 | **WR-CDT** | **99.88 ± 0.05** | **99.90 ± 0.01** |
 
-**Chinese characters  1000 templates  5 000 queries: nearest-template accuracy (%) ± binomial standard error  against the number N of directions**
+**Chinese characters, 1000 templates, 5 000 queries: nearest-template accuracy (%) ± binomial standard error, against the number N of directions**
 
 | method | N = 2 | N = 4 | N = 8 | N = 16 | N = 32 | N = 64 | N = 128 | N = 256 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -320,7 +333,7 @@ error) and 5000 queries (dashed, transparent); the figure of the paper, without 
 | aNR-CDT | 5.76 ± 0.33 | 6.32 ± 0.34 | 16.10 ± 0.52 | 55.18 ± 0.70 | 61.82 ± 0.69 | 61.70 ± 0.69 | 61.72 ± 0.69 | 61.68 ± 0.69 |
 | **WR-CDT** | **8.70 ± 0.40** | **23.06 ± 0.60** | **58.20 ± 0.70** | **98.06 ± 0.20** | **99.88 ± 0.05** | **99.88 ± 0.05** | **99.88 ± 0.05** | **99.88 ± 0.05** |
 
-**Chinese characters  1000 templates  50 000 queries: nearest-template accuracy (%) ± binomial standard error  against the number N of directions**
+**Chinese characters, 1000 templates, 50 000 queries: nearest-template accuracy (%) ± binomial standard error, against the number N of directions**
 
 | method | N = 2 | N = 4 | N = 8 | N = 16 | N = 32 | N = 64 | N = 128 | N = 256 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -386,7 +399,7 @@ pixels): `results/recovery/summary.csv`.
 With [conda](https://github.com/conda-forge/miniforge) (Linux, x86-64):
 
 ```sh
-git clone <this repository> WR-CDT && cd WR-CDT
+git clone https://github.com/christos-sonis/WR-CDT.git && cd WR-CDT
 conda env create -f environment.yml          # Python 3.11 and pinned packages; installs wrcdt in editable mode
 conda activate wrcdt
 ```
@@ -507,6 +520,8 @@ data, and the figures as PDF (at their printed size for a 122 mm text width) and
 
 ```
 README.md                   this file
+CITATION.cff                citation metadata (GitHub "Cite this repository")
+LICENSE                     MIT licence of the new code
 environment.yml             conda environment with pinned versions
 pyproject.toml              the Python packages radon_transform, nrcdt, wrcdt
 src/                        the Python code: three separate packages, each depending only on those above it

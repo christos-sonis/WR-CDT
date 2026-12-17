@@ -1,4 +1,4 @@
-**Chinese characters  1000 templates  50 000 queries: nearest-template accuracy (%) ± binomial standard error  against the number N of directions**
+**Chinese characters, 1000 templates, 50 000 queries: nearest-template accuracy (%) ± binomial standard error, against the number N of directions**
 
 | method | N = 2 | N = 4 | N = 8 | N = 16 | N = 32 | N = 64 | N = 128 | N = 256 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|

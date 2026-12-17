@@ -1,7 +1,7 @@
 """wrcdt -- whitened Radon cumulative distribution transform (WR-CDT) and the experiments of the paper
 
-    C. Sonis, J. Bresch, G. Kutyniok, "From Affine Transformations to Orthogonal Orbits: Injective
-    Radon-CDT Representation".
+    C. Sonis, J. Bresch, G. Kutyniok, "From Affine Transformations to Orthogonal Orbits: A Radon-CDT
+    Metric on Affine Classes", arXiv:2611.40043 [math.OC], 2026.
 
 Modules
   wr_cdt        the WR-CDT profile: adapted directions, nrcdt's R-CDT there, exact normalisation, half-step correction
